@@ -1,7 +1,9 @@
+
 <!doctype html>
 <html>
 <head>
   <title>Take The Shot</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <style>
     body {
       margin: 0;
@@ -14,34 +16,40 @@
     img {
       max-width: 100%;
       height: auto;
+      cursor: pointer;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
     }
   </style>
 </head>
 <body>
-  <img src="squatch-reffari-edit2.png" alt="Take The Shot">
-<br><br>
 
-<img src="https://hits.sh/taketheshot.org.svg?style=flat-square&label=Visitors"
-     alt="Visitor Count">
-  <br><br>
+  <img src="boomboxsanta.png"
+       alt="Take The Shot"
+       onclick="toggleAudio()"
+       oncontextmenu="return false;"
+       draggable="false"
+       role="button"
+       tabindex="0"
+       aria-label="Play or pause audio"
+       onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggleAudio(); }">
 
-<!-- Unique visitor counter -->
-<div id="goatcounter"></div>
+  <audio id="music" preload="none">
+    <source src="xmasaudio.mp3" type="audio/mpeg">
+  </audio>
 
-<script>
-window.goatcounter = {
-    path: function(p) { return location.pathname; }
-}
-</script>
+  <script>
+    function toggleAudio() {
+      var music = document.getElementById("music");
 
-<script data-goatcounter="https://ctaylor3083.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
-
-<script>
-window.goatcounter.visit_count({
-    append: '#goatcounter'
-});
-</script>
+      if (music.paused) {
+        music.play();
+      } else {
+        music.pause();
+      }
+    }
+  </script>
 
 </body>
 </html>
